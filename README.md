@@ -24,11 +24,13 @@ the game.
 - **Game swatches.** Colour rows show the game's own swatch thumbnails (hair gradients, iris
   photos, nail art). Without the asset pack a close CSS approximation is drawn from colour data.
 - **Bilingual UI.** Russian and English, switch in the header.
-- **No server.** A static site. Your OpenRouter key and photos stay in your browser.
+- **No V-Mirror backend.** The site is static, and face measurements run in your browser.
 
 ## Photo scan and your OpenRouter key
 
-The site has no backend and never sees your key.
+Local face measurements and suggestions don't send your photo. If you choose to run
+analysis with a model, your browser sends a resized copy of the photo and the prompt
+to OpenRouter, which forwards them to the model provider.
 
 1. Create a key at [openrouter.ai/keys](https://openrouter.ai/keys). Free vision models work.
 2. In V-Mirror open the key panel from the header (or **Key and model** in the photo scan),

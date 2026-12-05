@@ -121,6 +121,7 @@ export const en: Record<keyof typeof ru, string> = {
   'scan.ask': 'Refine with AI',
   'scan.noKey': 'Without a key only the local measurement runs. You can skip the key: the Manual answer tab works with any chatbot.',
   'scan.keyEdit': 'Key and model',
+  'scan.modelPrivacy': 'Running the model sends a resized copy of your photo and the prompt through OpenRouter to the model provider. Local measurements do not send your photo.',
   'scan.usingModel': 'Model: {model}',
   'scan.manualLead':
     'Copy the prompt and download the photo, send both to any multimodal AI (ChatGPT, Gemini, etc.), then paste its JSON answer below.',
