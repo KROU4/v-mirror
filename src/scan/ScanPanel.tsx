@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
 import { displayNumber, getIndex, type Gender, type Loc } from '../model/catalog';
 import { slotValue, type CharacterState } from '../model/state';
 import { analyzePhoto, type PhotoAnalysis } from './analyze';
@@ -60,6 +60,7 @@ export default function ScanPanel({
   onKeySettings: () => void;
 }) {
   const { t, loc, lang } = useI18n();
+  const modelPrivacyId = useId();
   const or = useOrSettings();
   // Список моделей — только когда ключ сохранён: без ключа скан к openrouter.ai не обращается
   const { models } = useModels(!!or.key);
@@ -428,8 +429,9 @@ export default function ScanPanel({
                   ) : (
                     <KeyPanel compact />
                   )}
+                  <p className="muted" id={modelPrivacyId}>{t('scan.modelPrivacy')}</p>
                   <div className="row">
-                    <button className="btn primary" disabled={!key.trim() || !!busy} onClick={askModel}>
+                    <button className="btn primary" aria-describedby={modelPrivacyId} disabled={!key.trim() || !!busy} onClick={askModel}>
                       {t('scan.ask')}
                     </button>
                     {!key.trim() && <span className="muted">{t('scan.noKey')}</span>}
